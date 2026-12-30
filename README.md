@@ -2,9 +2,24 @@
 
 Give your AI agent a floor plan. Get back a home you can walk through, furnish and argue about before anyone buys a sofa.
 
+Made with Claude Opus 5.6 · [MIT licence](LICENSE)
+
 ![A furnished flat seen from above, then its living room as the sofa changes colour and evening falls, then the kitchen and a bedroom](docs/tour.gif)
 
 It is a skill for coding agents such as Claude Code. The agent reads your plan, asks a few questions, draws the plan back so you can correct it, and then opens a 3D planner in your browser. Everything in that planner can be moved, resized and restyled by hand, so you don't have to go back to the agent for every change.
+
+## Contents
+
+- [From a drawing to a home](#from-a-drawing-to-a-home)
+- [Install](#install)
+- [What you can do in the planner](#what-you-can-do-in-the-planner)
+- [Try the sample home](#try-the-sample-home)
+- [How it works](#how-it-works)
+- [Tech stack](#tech-stack)
+- [Good to know](#good-to-know)
+- [Help out](#help-out)
+- [How this was made](#how-this-was-made)
+- [Licence](#licence)
 
 ## From a drawing to a home
 
@@ -75,6 +90,17 @@ That opens Banyan House, an invented two bedroom flat. Two more homes are in [`e
 
 ## How it works
 
+```mermaid
+flowchart LR
+    A[Your floor plan] --> B[A few questions]
+    B --> C[Plan drawn back to you]
+    C -- Not right --> B
+    C -- Looks right --> D[Rooms furnished]
+    D --> E[Every room photographed]
+    E -- Something is off --> D
+    E -- All good --> F[You walk in]
+```
+
 The whole home is one text file, `home.json`:
 
 ```json
@@ -89,9 +115,21 @@ The agent writes that file and leaves the 3D code alone. Three scripts keep it h
 | `look.mjs` | Photographs each room and lists anything that overlaps or blocks a door |
 | `test.mjs` | Uses the planner like a person would: adds, drags, turns, undoes, walks into every room, reloads |
 
-The light is worked out in your browser with three.js. There is no Blender and nothing to wait for overnight.
-
 The format is described in [home-json.md](skills/floorplan-studio/references/home-json.md), and every piece in [catalogue.md](skills/floorplan-studio/references/catalogue.md).
+
+## Tech stack
+
+| Part | Built with | What it does here |
+|---|---|---|
+| 3D | [three.js](https://threejs.org) 0.187 | Draws the home and works out the light, live in the browser |
+| Soft shadows in corners | [N8AO](https://github.com/N8python/n8ao) | Makes furniture sit on the floor instead of floating |
+| Camera look | [postprocessing](https://github.com/pmndrs/postprocessing) | Exposure, glow and smooth edges |
+| Movement | [GSAP](https://gsap.com) | Opening doors and flying between rooms |
+| Interface | Plain JavaScript and CSS | The panels, with no framework to learn |
+| Building | [Vite](https://vite.dev) 8 | Starts the planner and packs it for the web |
+| Checks | Node and [puppeteer-core](https://pptr.dev) | Clicks through the planner in a real browser |
+
+There is no Blender, no backend and no account, and nothing to wait for overnight.
 
 ## Good to know
 
@@ -102,10 +140,16 @@ The format is described in [home-json.md](skills/floorplan-studio/references/hom
 
 **Your plan stays with you.** The planner runs on your own computer and sends nothing anywhere. Your agent does see the plan, as it sees any file you give it. A floor plan shows how to get into a home, so the skill suggests a login before putting one online.
 
-## Add to it
+## Help out
 
-New furniture is very welcome. [extending.md](skills/floorplan-studio/references/extending.md) explains how a piece is made. Before a pull request, please run `test.mjs` on the sample home and add a screenshot.
+New furniture is very welcome, and so are bug reports from browsers I haven't tried. [CONTRIBUTING.md](CONTRIBUTING.md) shows how to set things up, name your branch and add a piece. Security problems go by email, as [SECURITY.md](SECURITY.md) explains.
+
+You can use AI for your code. Just know what it does, and write your issues and pull requests yourself.
+
+## How this was made
+
+The code, the guides and the sample homes were made with Claude Opus 5.6, directed by a person who wanted to see their own flat before furnishing it. The wall art came from an image generator, and 16 small models and the wood and fabric textures come from Poly Haven. The rest of the furniture is built in code. [CREDITS.md](CREDITS.md) lists everything.
 
 ## Licence
 
-[MIT](LICENSE). Models, textures and pictures are listed in [CREDITS.md](CREDITS.md).
+[MIT](LICENSE). The libraries, models and typeface keep their own licences.
