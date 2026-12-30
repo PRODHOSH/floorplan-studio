@@ -1,0 +1,36 @@
+name: New piece or idea
+description: Furniture you miss, or something the planner should be able to do
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: Please write this yourself. Tell me about your room, not about the code.
+  - type: textarea
+    id: want
+    attributes:
+      label: What would you like?
+      placeholder: A bunk bed with a ladder and drawers under it.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What would you use it for?
+      placeholder: Two kids share a small room and we want to see if there is still space for a desk.
+    validations:
+      required: true
+  - type: textarea
+    id: pictures
+    attributes:
+      label: Photo or sketch, with sizes if you know them
+      description: Your own photo or drawing is best. For someone else's, paste a link instead of the picture.
+  - type: dropdown
+    id: help
+    attributes:
+      label: Would you like to build it?
+      options:
+        - "Yes"
+        - "Yes, with some help"
+        - "No, just an idea"
+    validations:
+      required: true

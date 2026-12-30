@@ -1,0 +1,42 @@
+name: A plan was read wrong
+description: The agent mixed up a wall, a door, a size or the direction of north
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        These reports make the skill better for everyone. Please write it in your own words.
+        **Issues are public, and a floor plan shows how to get into a home.** Redraw the difficult part by hand, or crop to one room with no names or address.
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What did it get wrong?
+      placeholder: The bathroom door opens outwards on the plan, but it was drawn opening inwards.
+    validations:
+      required: true
+  - type: textarea
+    id: pictures
+    attributes:
+      label: The part of the plan, and what came out
+      description: A crop or a sketch of the original, next to the same part of `plan.png`.
+    validations:
+      required: true
+  - type: input
+    id: kind
+    attributes:
+      label: What kind of plan is it?
+      placeholder: Builder's PDF, in feet and inches
+  - type: input
+    id: agent
+    attributes:
+      label: Which agent and model did you use?
+      placeholder: Claude Code with Claude Opus 5.6
+    validations:
+      required: true
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Privacy
+      options:
+        - label: The pictures show no address, no names and no complete real home.
+          required: true

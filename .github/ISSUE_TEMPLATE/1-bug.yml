@@ -1,0 +1,45 @@
+name: Something is broken
+description: The planner, a script or a piece of furniture does the wrong thing
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. Please write this yourself, even if it's short or your English isn't perfect.
+        **Issues are public.** Don't attach your own floor plan. A sample home from `examples` usually shows the same problem.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: And what did you expect instead?
+      placeholder: I dragged the wardrobe to the left wall and it jumped into the next room. I expected it to stop at the wall.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can I see it too?
+      placeholder: |
+        1. Open the sample home
+        2. Add a wardrobe to the main bedroom
+        3. Drag it to the left wall
+    validations:
+      required: true
+  - type: textarea
+    id: pictures
+    attributes:
+      label: Screenshot or short video
+      description: Drag it in here. For anything you can see, this helps more than words.
+  - type: input
+    id: where
+    attributes:
+      label: Browser and computer
+      placeholder: Chrome 143 on Windows 11, laptop with Intel graphics
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Error messages
+      description: Anything red in the terminal or the browser console. Leave it empty if there was none.
+      render: text
