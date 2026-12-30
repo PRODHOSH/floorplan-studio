@@ -1,0 +1,28 @@
+{
+  "name": "Brick Cottage",
+  "units": "ft", "height": 8.5, "north": 0, "lat": 51, "month": 6, "hour": 17,
+  "outside": "#b9826a",
+  "walls": { "outer": 1, "inner": 0.42 },
+  "rooms": {
+    "hall":    { "name": "Hall", "type": "hall", "rect": [0, 12.42, 6, 24], "printed": [6, 11.58] },
+    "living":  { "name": "Sitting room", "type": "living", "rect": [0, 0, 15, 12], "printed": [15, 12], "paint": "#b9c6cc" },
+    "kitchen": { "name": "Kitchen", "type": "kitchen", "rect": [15.42, 0, 26, 12], "printed": [10.58, 12] },
+    "study":   { "name": "Study", "type": "study", "rect": [6.42, 12.42, 14, 24], "printed": [7.58, 11.58], "paint": "#7d7f5e" },
+    "bed":     { "name": "Bedroom", "type": "bedroom", "rect": [14.42, 12.42, 26, 24], "printed": [11.58, 11.58] },
+    "bath":    { "name": "Bathroom", "type": "bathroom", "rect": [26.42, 12.42, 33, 19], "printed": [6.58, 6.58], "tile": "blue" }
+  },
+  "openings": [
+    { "kind": "main", "room": "hall", "wall": "s", "at": 1.5, "width": 3 },
+    { "kind": "door", "room": "living", "wall": "s", "at": 1.5, "width": 2.8, "to": "hall" },
+    { "kind": "open", "room": "kitchen", "wall": "w", "at": 6, "width": 4, "to": "living" },
+    { "kind": "door", "room": "study", "wall": "w", "at": 7, "width": 2.6, "to": "hall" },
+    { "kind": "door", "room": "bed", "wall": "n", "at": 1, "width": 2.8, "to": "kitchen" },
+    { "kind": "door", "room": "bath", "wall": "w", "at": 0.8, "width": 2.5, "to": "bed" },
+    { "kind": "casement", "room": "living", "wall": "n", "at": 5, "width": 5 },
+    { "kind": "casement", "room": "living", "wall": "w", "at": 4, "width": 4 },
+    { "kind": "casement", "room": "kitchen", "wall": "n", "at": 3, "width": 4, "sill": 3.6 },
+    { "kind": "casement", "room": "study", "wall": "s", "at": 2, "width": 3.5 },
+    { "kind": "casement", "room": "bed", "wall": "s", "at": 3.5, "width": 5 },
+    { "kind": "vent", "room": "bath", "wall": "e", "at": 2, "width": 2 }
+  ]
+}

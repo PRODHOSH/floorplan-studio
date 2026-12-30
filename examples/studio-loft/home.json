@@ -1,0 +1,21 @@
+{
+  "name": "Studio Loft",
+  "units": "m", "height": 3.2, "north": 90, "lat": 35, "month": 11, "hour": 14, "rail": "bars",
+  "windows": { "frame": "#1d1c1b" },
+  "rooms": {
+    "living": { "name": "Living", "type": "living", "rect": [0, 0, 4.2, 5.2], "floor": "grey" },
+    "sleep":  { "name": "Sleeping corner", "type": "bedroom", "rect": [4.2, 0, 7.4, 3], "floor": "grey" },
+    "cook":   { "name": "Kitchen", "type": "kitchen", "rect": [4.2, 3, 7.4, 5.2], "floor": "grey" },
+    "bath":   { "name": "Bathroom", "type": "bathroom", "rect": [7.52, 0, 9.4, 2.4], "tile": "clay" },
+    "pooja":  { "name": "Prayer room", "type": "pooja", "rect": [7.52, 2.52, 9.4, 5.2] }
+  },
+  "columns": [[4.05, 2.85, 4.35, 3.15]],
+  "openings": [
+    { "kind": "main", "room": "living", "wall": "s", "at": 2.9 },
+    { "kind": "window", "room": "living", "wall": "n", "at": 0.6, "width": 3, "sill": 0.2, "head": 2.8 },
+    { "kind": "window", "room": "sleep", "wall": "n", "at": 0.7, "width": 1.8, "sill": 0.9 },
+    { "kind": "door", "room": "bath", "wall": "w", "at": 1.5, "width": 0.8, "to": "sleep" },
+    { "kind": "open", "room": "pooja", "wall": "w", "at": 1.6, "width": 0.95, "to": "cook" },
+    { "kind": "window", "room": "cook", "wall": "s", "at": 0.6, "width": 1.6, "sill": 1.1 }
+  ]
+}

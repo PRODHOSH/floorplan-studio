@@ -1,0 +1,11 @@
+// The design: what is saved in the browser and what goes into a design file.
+import { HOME, ROOMS, ROOM_IDS, SLUG } from './plan.js';
+const mark = (o) => { let h = 5381; for (const c of JSON.stringify(o)) h = (h * 33 ^ c.charCodeAt(0)) >>> 0; return h.toString(36); };
+const KEY = `planner.${SLUG}`, FROM = mark(HOME);
+export const freshRooms = () => Object.fromEntries(ROOM_IDS.map((id) => { const r = ROOMS[id].src; return [id, { wall: ROOMS[id].wall, floor: ROOMS[id].floor, tile: r.tile || 'marble', light: { fit: 'surface', on: true, k: 4000, level: 1, ...r.light }, curtain: { on: false, kind: 'sheer', c: '#e9dfcd', c2: '#f3efe6', pat: 'plain', top: 'rod', hi: false, met: 'bronze', wood: 'walnut', open: .72, ...(r.curtain ? { on: true, ...r.curtain } : {}) } }]; }));
+export const fresh = () => ({ v: 1, home: SLUG, from: FROM, month: HOME.month ?? 3, hour: HOME.hour ?? 10.5, haze: .5, rooms: freshRooms(), items: [], next: 1 });
+/** What this browser saved. When home.json has changed since, the new home opens and the old design waits in the menu. */
+export const load = () => { try { const raw = localStorage.getItem(KEY), s = JSON.parse(raw); if (s?.v !== 1) return null; if (s.from !== FROM) { localStorage.setItem(KEY + '.before', raw); localStorage.removeItem(KEY); return null; } return heal(s); } catch { return null; } };
+export const before = () => { try { const s = JSON.parse(localStorage.getItem(KEY + '.before')); return s ? heal(s) : null; } catch { return null; } };
+export function heal(s) { const f = fresh(), o = { ...f, ...s, from: FROM, rooms: {} }; for (const id of ROOM_IDS) o.rooms[id] = { ...f.rooms[id], ...(s.rooms?.[id] || {}), light: { ...f.rooms[id].light, ...(s.rooms?.[id]?.light || {}) }, curtain: { ...f.rooms[id].curtain, ...(s.rooms?.[id]?.curtain || {}) } }; o.items = Array.isArray(s.items) ? s.items.filter((i) => i && i.type && ROOMS[i.room] && Number.isFinite(i.x) && Number.isFinite(i.z)) : []; o.next = Math.max(o.next || 1, ...o.items.map((i) => i.id + 1), 1); return o; }
+let t; export const save = (s) => { clearTimeout(t); t = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* private window */ } }, 250); };

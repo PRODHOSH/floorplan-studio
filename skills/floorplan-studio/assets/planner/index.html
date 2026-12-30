@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3D planner</title>
+<meta name="description" content="Walk through the home and plan its interior in 3D, at true size.">
+<meta name="theme-color" content="#e9e4da">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232a211b'/%3E%3Cpath d='M8 24V8h16v16h-6m-4 0H8m0-8h7' fill='none' stroke='%23f3ece0' stroke-width='2.6'/%3E%3C/svg%3E">
+</head>
+<body>
+<canvas id="view" role="img" aria-label="3D view of the home" tabindex="0"></canvas>
+<svg id="over" aria-hidden="true"></svg>
+<div id="labels"></div>
+<div id="bar" class="bar" role="toolbar" aria-label="Selected piece" hidden></div>
+<header id="head"><h1 id="name"></h1><div id="mini"></div><div id="where" aria-live="polite"></div></header>
+<nav id="views" class="dock" aria-label="View"></nav>
+<section id="sun" class="dock" aria-label="Sun and lights"></section>
+<aside id="panel" aria-label="Planner"></aside>
+<div id="hint" role="status"></div>
+<div id="load"><div class="draw"></div><p id="loadmsg">Drawing the plan</p></div>
+<noscript>This planner needs JavaScript.</noscript>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+#!/usr/bin/env node
+// Photographs the planner and says what is wrong with the layout.
+//   node look.mjs <project> [--home other.json] [--rooms living,kitchen | none] [--views model,plan | none] [--hour 19] [--size 1440x900] [--out shots] [--bare] [--zoom 1.4] [--url http://…]
+// --bare leaves only the picture. Exit code 1: a piece overlaps another, home.json names something unknown, or the page has an error.
+import fs from 'node:fs'; import path from 'node:path'; import { args, launch, open, serve } from './chrome.mjs';
+const o = args(['bare']), project = o._[0] || '.', out = path.resolve(project, o.out || 'shots'), pick = (v, all) => v === 'none' ? [] : v ? v.split(',') : all, log = new Set(); fs.mkdirSync(out, { recursive: true });
+const s = await serve(project, o.url, o.home ? { HOME_FILE: path.resolve(o.home), CACHE_DIR: path.join(path.resolve(project), 'node_modules/.vite-' + process.pid) } : {}), b = await launch(project, (o.size || '1440x900').split('x').map(Number)), end = async (c) => { await b.close().catch(() => {}); s.stop(); if (o.home) fs.rmSync(path.join(path.resolve(project), 'node_modules/.vite-' + process.pid), { recursive: true, force: true }); process.exit(c); };
+const { page, ok, settle } = await open(b, s.url, log); if (!ok) { console.log('The planner did not start.\n' + [...log].join('\n')); await end(1); }
+if (o.bare) { await page.addStyleTag({ content: '#panel,#head,#views,#sun,#hint,#over,#show,#labels,#bar{display:none!important}' }); await page.evaluate(() => { UI.wide(true); A.app.camera.setViewOffset(A.app.w, A.app.h, 0, 0, A.app.w, A.app.h); }); }
+if (o.hour) await page.evaluate((h) => { A.app.state.hour = h; A.L.setTime(h); A.relight(null, 0); }, +o.hour);
+const ids = await page.evaluate('Object.keys(A.ROOMS)'), shot = async (n) => { await new Promise((r) => setTimeout(r, 400)); await settle().catch(() => log.add(`${n}: the picture did not settle`)); await page.screenshot({ path: path.join(out, n + '.png') }); console.log('saved', path.join(out, n + '.png')); };
+for (const v of pick(o.views, ['model', 'plan'])) { await page.evaluate((m) => go(m, { dur: .2 }), v === 'model' ? 'overview' : v); if (v === 'model') await page.evaluate((z) => { const n = A.nav.orbit; go.set({ az: n.az, el: n.el, d: n.d / z }); A.invalidate(); }, +(o.zoom || (o.bare ? 1.4 : 1))); await shot(v); }
+for (const r of pick(o.rooms, ids)) { if (!ids.includes(r)) { log.add(`no room "${r}". Rooms: ${ids.join(', ')}`); continue; } await page.evaluate((id) => go('walk', { room: id, dur: .2 }), r); await shot(r); }
+const { notes, bad } = await page.evaluate(() => ({ notes: PL.notes, bad: A.app.state.items.flatMap((i) => PL.problems(i).map((p) => ({ hard: !!p.hard, t: `${i.type} in ${i.room}: ${p.t}` }))) })), hard = bad.filter((p) => p.hard), soft = bad.filter((p) => !p.hard);
+for (const n of notes) console.log('home.json ', n); for (const p of hard) console.log('must fix  ', p.t); for (const p of soft) console.log('look at   ', p.t); for (const l of log) console.log('page      ', l);
+const failed = notes.length || hard.length || log.size; if (!failed) console.log(soft.length ? 'Nothing overlaps. Decide on each "look at" line.' : 'No problems.'); await end(failed ? 1 : 0);
